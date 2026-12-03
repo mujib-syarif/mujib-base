@@ -79,34 +79,54 @@ def main() -> int:
     if "prefers-reduced-motion" not in html:
         errors.append("reduced-motion handling is missing")
 
-    light_muted_count = html.count("--muted:#666872")
-    if light_muted_count < 2:
-        errors.append("could not verify muted text color in both light-theme paths")
-    light_muted = ["#666872"] if light_muted_count >= 2 else []
-    for color in light_muted:
-        for background in ("#f4f4f6", "#ffffff"):
-            ratio = contrast_ratio(color, background)
-            if ratio < 4.5:
-                errors.append(
-                    f"light-theme muted text contrast fails WCAG AA: {color} on {background} = {ratio:.2f}:1"
-                )
+    def tokens(block: str) -> dict[str, str]:
+        return dict(re.findall(r"(--[a-z0-9-]+)\s*:\s*(#[0-9a-fA-F]{6})\b", block))
 
-    mobile_marker = html.find("/* ACCESSIBILITY PASS:")
-    mobile_media = html.find("@media(max-width:767px){", mobile_marker)
-    mobile_end = html.find(chr(10) + "}", mobile_media)
-    if mobile_marker < 0 or mobile_media < 0 or mobile_end < 0:
-        errors.append("mobile accessibility touch-target rules are missing")
-        rules = ""
+    dark_block = re.search(r"\n:root\{(.*?)\n\}", html, re.S)
+    light_block = re.search(r':root\[data-theme="light"\]\{(.*?)\n\}', html, re.S)
+    auto_block = re.search(r':root:not\(\[data-theme="dark"\]\):not\(\[data-theme="light"\]\)\{(.*?)\n  \}', html, re.S)
+    if not (dark_block and light_block and auto_block):
+        errors.append("theme token blocks (dark, light, auto-light) could not be found")
     else:
-        rules = html[mobile_media:mobile_end]
-    for required in (
-        ".icon-btn{width:44px;height:44px;min-width:44px;min-height:44px}",
-        ".chip{min-height:44px;padding-inline:12px}",
-        ".drawer-links a{min-height:44px}",
-        ".fab{width:44px;height:44px;min-width:44px;min-height:44px}",
+        dark = tokens(dark_block.group(1))
+        light = {**dark, **tokens(light_block.group(1))}
+        auto = {**dark, **tokens(auto_block.group(1))}
+        for key in ("--bg", "--bg2", "--text", "--text2", "--muted", "--solid", "--on-solid"):
+            if light.get(key) != auto.get(key):
+                errors.append(f"auto-light theme differs from manual light theme for {key}")
+        for name, theme in (("dark", dark), ("light", light)):
+            for fg in ("--text", "--text2", "--muted"):
+                for bg in ("--bg", "--bg2"):
+                    ratio = contrast_ratio(theme[fg], theme[bg])
+                    if ratio < 4.5:
+                        errors.append(f"{name}-theme text contrast fails WCAG AA: {fg} on {bg} = {ratio:.2f}:1")
+            for fg, bg in (("--on-solid", "--solid"), ("--on-wa", "--wa")):
+                ratio = contrast_ratio(theme[fg], theme[bg])
+                if ratio < 4.5:
+                    errors.append(f"{name}-theme button contrast fails WCAG AA: {fg} on {bg} = {ratio:.2f}:1")
+
+    for pattern, what in (
+        (r"\.dock a\{[^}]*min-width:44px;min-height:44px", ".dock a touch target"),
+        (r"\.icon-btn\{[^}]*width:44px;height:44px", ".icon-btn touch target"),
+        (r"\.chip\{[^}]*min-height:44px", ".chip touch target"),
+        (r"\.btn-sm\{[^}]*min-height:44px", ".btn-sm touch target"),
     ):
-        if required not in rules:
-            errors.append(f"mobile accessibility rule missing: {required}")
+        if not re.search(pattern, html):
+            errors.append(f"touch-target rule missing: {what}")
+
+    dock = re.search(r'<nav class="dock[^"]*"[^>]*>(.*?)</nav>', html, re.S)
+    if not dock:
+        errors.append("bottom navigation (.dock) is missing")
+    else:
+        links = re.findall(r"<a [^>]*>", dock.group(1))
+        if len(links) != 5 or not all("aria-label=" in link for link in links):
+            errors.append("bottom navigation must have exactly 5 icon links, each with an aria-label")
+        if re.sub(r"<[^>]+>", "", dock.group(1)).strip():
+            errors.append("bottom navigation must not contain visible text")
+    if '<h1>Jasa Desain Base Nama</h1>' not in html:
+        errors.append('main title must be exactly "Jasa Desain Base Nama"')
+    if 'by: <a href="https://www.tiktok.com/@mujib_syarif"' not in html:
+        errors.append('subtitle "by: Mujib, S.Coc." must link to the TikTok profile')
 
     if errors:
         for error in errors:
@@ -114,7 +134,7 @@ def main() -> int:
         return 1
     print(
         "PASS: HTML IDs and in-page links, external-link safety, image alt attributes, "
-        "required metadata, reduced-motion support, light-theme contrast, mobile touch targets, manifest JSON, unique item IDs, and assets."
+        "required metadata, reduced-motion support, theme contrast, touch targets, bottom navigation, and site identity."
     )
     return 0
 

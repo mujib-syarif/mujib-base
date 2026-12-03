@@ -1,6 +1,6 @@
 # mujib-base
 
-Website katalog **Mujib, S.Coc. — ART BASE CREATOR** (Custom Base Nama Clash of Clans).
+Website **Jasa Desain Base Nama — by Mujib, S.Coc.** (katalog, pricelist, dan pemesanan base nama Clash of Clans).
 Static site (HTML + CSS + vanilla JS) di-deploy ke Cloudflare Workers static assets.
 
 ## Struktur
@@ -20,7 +20,7 @@ Static site (HTML + CSS + vanilla JS) di-deploy ke Cloudflare Workers static ass
 
 ## Menambah base baru
 
-1. Upload gambar ke `originals/` dengan nama `Nama TH 17.jpg` (bagian `TH <angka>` dipakai untuk filter & harga).
+1. Upload gambar ke `originals/` dengan nama `Nama TH 17.jpg` (bagian `TH <angka>` dipakai untuk filter & harga; harga per rentang TH dibaca dari tabel Pricelist di `site/index.html`).
    - Nama file lain (mis. `Screenshot_...jpg`) **tidak** tampil di katalog kecuali ditambahkan ke `tools/catalog-names.json`, contoh: `"Screenshot_20260901-120000.jpg": "Nama TH 17"`.
 2. Push ke `main`. GitHub Actions membuat `site/gallery/*.webp` + `manifest.json` dan commit otomatis, lalu Cloudflare men-deploy.
 3. Urutan "Base Terbaru" mengikuti tanggal pertama file muncul (`added` di manifest).

@@ -39,7 +39,8 @@ for ref in re.findall(r'(?:src|href)="([^"#?][^"]*)"', html):
 
 # 3. required content
 required = [
-    "Rp. 15.000", "Rp. 20.000", "Rp. 25.000", "TH 7 – 10", "TH 11 – 13", "TH 14 – 18",
+    "Jasa Desain Base Nama", "by: ", "https://www.tiktok.com/@mujib_syarif",
+    "Rp15.000", "Rp20.000", "Rp30.000", "TH 7 – 10", "TH 11 – 13", "TH 14 – 18", "TH 19",
     "https://wa.me/6285876832230",
     "085876832230", "mujib_syarif", "Segera hadir",
     "OpenLayout&id=TH13%3AHV%3AAAAAXAAAAAHgDBRZjV-taqygtyJvksiK",
@@ -48,6 +49,16 @@ required = [
 for text in required:
     if text not in html:
         err(f"index.html is missing required text: {text[:60]}")
+
+# 3b. pricelist: one price per Town Hall range (no regular/custom split).
+# The table in index.html is also what the detail dialog reads, so this covers both.
+EXPECTED_PRICES = {(7, 10): 15000, (11, 13): 15000, (14, 18): 20000, (19, 19): 30000}
+rows = re.findall(r'<li data-min="(\d+)" data-max="(\d+)"><span class="th">[^<]*</span><strong>Rp([\d.]+)</strong>', html)
+got_prices = {(int(a), int(b)): int(c.replace(".", "")) for a, b, c in rows}
+if got_prices != EXPECTED_PRICES:
+    err(f"pricelist mismatch: expected {EXPECTED_PRICES}, found {got_prices}")
+else:
+    print(f"ok  pricelist: {len(got_prices)} ranges")
 
 # 4. stale references / dead code anywhere in tracked text files
 for p in ROOT.rglob("*"):
