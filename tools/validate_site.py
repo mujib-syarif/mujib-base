@@ -52,7 +52,7 @@ for text in required:
 
 # 3b. pricelist: one price per Town Hall range (no regular/custom split).
 # The table in index.html is also what the detail dialog reads, so this covers both.
-EXPECTED_PRICES = {(7, 10): 15000, (11, 13): 15000, (14, 18): 25000, (19, 19): 30000}
+EXPECTED_PRICES = {(7, 10): 15000, (11, 13): 20000, (14, 18): 25000, (19, 19): 30000}
 rows = re.findall(r'<li data-min="(\d+)" data-max="(\d+)"><span class="th">[^<]*</span><strong>Rp([\d.]+)</strong>', html)
 got_prices = {(int(a), int(b)): int(c.replace(".", "")) for a, b, c in rows}
 if got_prices != EXPECTED_PRICES:
