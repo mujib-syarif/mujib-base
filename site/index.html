@@ -28,6 +28,7 @@
 <meta name="twitter:image" content="https://mujib-syarif.mujib.workers.dev/og-thumbnail.png">
 
 <!-- Start loading the catalog manifest immediately (no GitHub API involved). -->
+<link rel="preload" as="image" href="assets/dragon-duke.webp">
 <link rel="preload" as="fetch" href="gallery/manifest.json" crossorigin>
 <script>
 window.__manifest = fetch("gallery/manifest.json", {cache: "no-cache"}).then(function (r) {
@@ -113,17 +114,12 @@ a,button{-webkit-tap-highlight-color:transparent}
 /* ============ HERO ============ */
 .hero{position:relative;padding-top:calc(var(--safe-t) + 10px)}
 .theme-btn{position:absolute;z-index:5;top:calc(var(--safe-t) + 14px);right:clamp(14px,4vw,32px)}
-.stage{position:relative;height:min(82vw,340px);margin-bottom:-64px;pointer-events:none}
-.orb{position:absolute;left:50%;top:50%;width:min(66vw,280px);aspect-ratio:1;margin:calc(min(66vw,280px) / -2) 0 0 calc(min(66vw,280px) / -2);transform:rotateX(22deg) rotateY(-18deg);animation:float 9s ease-in-out infinite}
-.ring{position:absolute;inset:0;border-radius:50%;
-  background:conic-gradient(from 200deg,#2b2e34 0%,#9aa0ab 6%,#fff 10%,#6c717b 15%,#1a1c20 21%,#3a3d44 27%,#aeb3bd 33%,#fff 37%,#858a94 42%,#22242a 50%,#50545d 57%,#c4c9d2 63%,#fff 67%,#7b808a 72%,#17181c 79%,#3d4047 85%,#9aa0ab 91%,#2b2e34 100%);
-  -webkit-mask:radial-gradient(closest-side,transparent 52%,#000 52.6%);mask:radial-gradient(closest-side,transparent 52%,#000 52.6%);
-  filter:drop-shadow(0 26px 30px rgba(0,0,0,.45))}
-.ring::after{content:"";position:absolute;inset:0;border-radius:50%;
-  background:radial-gradient(closest-side,transparent 51%,rgba(0,0,0,.6) 52.6%,rgba(0,0,0,0) 60%,rgba(255,255,255,0) 66%,rgba(255,255,255,.4) 73%,rgba(255,255,255,0) 82%,rgba(0,0,0,.3) 93%,rgba(0,0,0,.75) 99.5%)}
-.ball{position:absolute;display:block;border-radius:50%;background:radial-gradient(circle at 34% 28%,#fff 0,#fff 3%,#d5d9e0 8%,#8a8f99 24%,#17181c 50%,#2b2d33 66%,#07070a 78%,#9aa0ab 92%,#e9ebef 100%);box-shadow:0 22px 34px -8px rgba(0,0,0,.6)}
-.b1{width:84px;height:84px;left:calc(50% - min(40vw,190px));top:58%;animation:float2 7s ease-in-out infinite}
-.b2{width:36px;height:36px;left:calc(50% - min(40vw,190px));top:12%;animation:float2 6s ease-in-out -2s infinite}
+.stage{position:relative;height:min(86vw,350px);margin-bottom:-58px;pointer-events:none}
+.stage::before{content:"";position:absolute;left:50%;top:46%;width:86%;aspect-ratio:1;transform:translate(-50%,-50%);background:radial-gradient(closest-side,var(--glow),transparent)}
+.stage::after{content:"";position:absolute;left:50%;bottom:56px;width:44%;height:20px;margin-left:-22%;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.55),transparent);animation:shadow 5s ease-in-out infinite}
+.char{position:absolute;left:0;right:0;bottom:62px;display:flex;justify-content:center;z-index:1}
+.char img{display:block;width:min(60vw,250px);height:auto;animation:hover 5s ease-in-out infinite;filter:drop-shadow(0 18px 22px rgba(0,0,0,.45))}
+.tree{position:absolute;z-index:1;left:calc(50% - min(42vw,190px));bottom:70px;width:66px;height:auto;animation:float2 7s ease-in-out infinite;filter:drop-shadow(0 12px 14px rgba(0,0,0,.45))}
 .hero-card{position:relative;z-index:2;padding:clamp(20px,5vw,34px) clamp(18px,5vw,34px) clamp(18px,4vw,28px);border-radius:var(--r);background:var(--glass)}
 .hero h1{margin:0;font-size:clamp(2.1rem,10vw,3.9rem);line-height:1.02;font-weight:700;letter-spacing:-.045em;text-wrap:balance}
 .by{margin:10px 0 0;color:var(--text2);font-size:1.02rem}
@@ -208,8 +204,8 @@ a,button{-webkit-tap-highlight-color:transparent}
 
 /* ---- profil ---- */
 .profile{display:flex;align-items:center;gap:16px}
-.avatar{position:relative;flex:none;width:64px;height:64px}
-.avatar .ball{position:absolute;inset:0;width:auto;height:auto;box-shadow:0 14px 22px -8px rgba(0,0,0,.5)}
+.avatar{flex:none;width:86px;height:66px;display:grid;place-items:center}
+.avatar img{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 8px 10px rgba(0,0,0,.35))}
 .profile h3{margin:0;font-size:1.15rem;font-weight:700;letter-spacing:-.025em}
 .profile p{margin:2px 0 0;color:var(--muted);font-size:.85rem}
 .profile-link{margin-top:16px;width:100%}
@@ -267,7 +263,8 @@ dialog::backdrop{background:rgba(0,0,0,.6);-webkit-backdrop-filter:blur(8px);bac
 .viewer-tip b{color:#f5f6f8}
 
 /* ============ MOTION ============ */
-@keyframes float{0%,100%{transform:translateY(0) rotateX(22deg) rotateY(-18deg)}50%{transform:translateY(-12px) rotateX(22deg) rotateY(-12deg)}}
+@keyframes hover{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-14px) rotate(2deg)}}
+@keyframes shadow{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(.8);opacity:.6}}
 @keyframes float2{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
 @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 @keyframes pulse{0%{box-shadow:0 0 0 0 var(--stroke2)}40%{box-shadow:0 0 0 6px var(--stroke)}100%{box-shadow:0 0 0 0 transparent}}
@@ -292,10 +289,11 @@ dialog::backdrop{background:rgba(0,0,0,.6);-webkit-backdrop-filter:blur(8px);bac
   .rail .card,.rail .skeleton{flex-basis:calc(25% - 8px)}
   .rail-nav{display:flex}
   .hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:center;min-height:440px}
-  .stage{order:2;height:100%;min-height:380px;margin:0}
-  .orb{width:min(30vw,320px);margin:calc(min(30vw,320px) / -2) 0 0 calc(min(30vw,320px) / -2)}
-  .b1{left:calc(50% - min(24vw,250px))}
-  .b2{left:calc(50% - min(22vw,230px))}
+  .stage{order:2;height:100%;min-height:400px;margin:0}
+  .stage::after{bottom:40px}
+  .char{top:0;bottom:30px;align-items:center}
+  .char img{width:min(27vw,350px)}
+  .tree{left:calc(50% - min(24vw,240px));bottom:70px;width:92px}
   .hero-card{padding:clamp(26px,3.4vw,42px)}
   .fab{bottom:calc(24px + var(--safe-b));right:24px}
 }
@@ -332,7 +330,6 @@ dialog::backdrop{background:rgba(0,0,0,.6);-webkit-backdrop-filter:blur(8px);bac
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <defs>
-    <symbol id="i-theme-auto" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></symbol>
     <symbol id="i-theme-dark" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></symbol>
     <symbol id="i-theme-light" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></symbol>
     <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
@@ -358,11 +355,10 @@ dialog::backdrop{background:rgba(0,0,0,.6);-webkit-backdrop-filter:blur(8px);bac
 <main>
 <!-- HOME -->
 <section class="hero wrap" id="home">
-  <button class="icon-btn theme-btn blur" id="themeBtn" type="button" aria-label="Ganti tema, saat ini otomatis" title="Ganti tema"><svg class="ico"><use href="#i-theme-auto"/></svg></button>
+  <button class="icon-btn theme-btn blur" id="themeBtn" type="button" aria-label="Ganti ke mode terang" title="Ganti ke mode terang"><svg class="ico"><use href="#i-theme-light"/></svg></button>
   <div class="stage" aria-hidden="true">
-    <div class="orb"><i class="ring"></i></div>
-    <i class="ball b1"></i>
-    <i class="ball b2"></i>
+    <div class="char"><img src="assets/dragon-duke.webp" width="422" height="417" alt="" fetchpriority="high" decoding="async"></div>
+    <img class="tree" src="assets/clashmas-tree.webp" width="220" height="220" alt="" decoding="async">
   </div>
   <div class="hero-card glass blur">
     <h1>Jasa Desain Base Nama</h1>
@@ -414,7 +410,7 @@ dialog::backdrop{background:rgba(0,0,0,.6);-webkit-backdrop-filter:blur(8px);bac
       <ul class="prices" id="priceList">
         <li data-min="7" data-max="10"><span class="th">TH 7 – 10</span><strong>Rp15.000</strong></li>
         <li data-min="11" data-max="13"><span class="th">TH 11 – 13</span><strong>Rp15.000</strong></li>
-        <li data-min="14" data-max="18"><span class="th">TH 14 – 18</span><strong>Rp20.000</strong></li>
+        <li data-min="14" data-max="18"><span class="th">TH 14 – 18</span><strong>Rp25.000</strong></li>
         <li data-min="19" data-max="19"><span class="th">TH 19</span><strong>Rp30.000</strong></li>
       </ul>
 
@@ -442,7 +438,7 @@ dialog::backdrop{background:rgba(0,0,0,.6);-webkit-backdrop-filter:blur(8px);bac
     <section class="panel glass" id="profil" aria-labelledby="profilTitle">
       <div class="head"><h2 id="profilTitle">Profil</h2></div>
       <div class="profile">
-        <div class="avatar" aria-hidden="true"><i class="ball"></i></div>
+        <div class="avatar" aria-hidden="true"><img src="assets/duke-trophy.webp" width="260" height="196" alt="" loading="lazy" decoding="async"></div>
         <div><h3>Mujib, S.Coc.</h3><p>Jasa Desain Base Nama</p></div>
       </div>
       <a class="btn profile-link" href="https://www.tiktok.com/@mujib_syarif" target="_blank" rel="noopener">TikTok @mujib_syarif<svg class="ico"><use href="#i-ext"/></svg></a>
@@ -997,41 +993,36 @@ window.addEventListener("resize", queueActive);
   setActive(DOCK_IDS.indexOf(h) >= 0 ? h : "home");
 })();
 
-/* ---------- adaptive appearance: system default + manual override ---------- */
+/* ---------- appearance: dark / light (first visit follows the device) ---------- */
 var themeButton = $("#themeBtn");
-var themeModes = ["auto", "dark", "light"];
-function readThemeMode() {
-  try { return localStorage.getItem("basenama-theme-mode") || "auto"; }
-  catch (e) { return "auto"; }
+function systemLight() { return !!(window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches); }
+function storedTheme() {
+  try { var v = localStorage.getItem("basenama-theme-mode"); return v === "dark" || v === "light" ? v : null; }
+  catch (e) { return null; }
 }
-var themeMode = readThemeMode();
-function applyThemeMode() {
-  var root = document.documentElement;
-  if (themeMode === "auto") root.removeAttribute("data-theme");
-  else root.setAttribute("data-theme", themeMode);
-  var label = themeMode === "auto" ? "otomatis mengikuti perangkat" : themeMode === "dark" ? "gelap" : "terang";
+var themeMode = storedTheme() || (systemLight() ? "light" : "dark");
+function applyTheme() {
+  document.documentElement.setAttribute("data-theme", themeMode);
+  var next = themeMode === "dark" ? "terang" : "gelap";
   if (themeButton) {
-    themeButton.innerHTML = '<svg class="ico" aria-hidden="true"><use href="#i-theme-' + themeMode + '"/></svg>';
-    themeButton.setAttribute("aria-label", "Tema " + label + ". Tekan untuk mengganti tema.");
-    themeButton.title = "Tema: " + label + " (tekan untuk mengganti)";
+    themeButton.innerHTML = '<svg class="ico" aria-hidden="true"><use href="#i-theme-' + (themeMode === "dark" ? "light" : "dark") + '"/></svg>';
+    themeButton.setAttribute("aria-label", "Ganti ke mode " + next);
+    themeButton.title = "Ganti ke mode " + next;
   }
   var metaTheme = document.querySelector('meta[name="theme-color"]');
-  if (metaTheme) {
-    var light = themeMode === "light" || (themeMode === "auto" && window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches);
-    metaTheme.setAttribute("content", light ? "#e9ebef" : "#050506");
-  }
+  if (metaTheme) metaTheme.setAttribute("content", themeMode === "light" ? "#e9ebef" : "#050506");
 }
 if (themeButton) themeButton.addEventListener("click", function () {
-  var index = themeModes.indexOf(themeMode);
-  themeMode = themeModes[(index + 1) % themeModes.length];
+  themeMode = themeMode === "dark" ? "light" : "dark";
   try { localStorage.setItem("basenama-theme-mode", themeMode); } catch (e) {}
-  applyThemeMode();
+  applyTheme();
 });
-applyThemeMode();
+applyTheme();
 if (window.matchMedia) {
   var colorPreference = window.matchMedia("(prefers-color-scheme: light)");
-  if (colorPreference.addEventListener) colorPreference.addEventListener("change", function () { if (themeMode === "auto") applyThemeMode(); });
-  else if (colorPreference.addListener) colorPreference.addListener(function () { if (themeMode === "auto") applyThemeMode(); });
+  var followSystem = function () { if (!storedTheme()) { themeMode = systemLight() ? "light" : "dark"; applyTheme(); } };
+  if (colorPreference.addEventListener) colorPreference.addEventListener("change", followSystem);
+  else if (colorPreference.addListener) colorPreference.addListener(followSystem);
 }
 
 /* ---------- init ---------- */

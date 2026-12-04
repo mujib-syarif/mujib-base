@@ -40,7 +40,7 @@ TESTI = {"max": 1000, "q": 85}
 SETS = [
     {"key": "gallery", "src": "originals", "dst": "site/gallery", "large": True, "curate": True, "owned": True},
     {"key": "free", "src": "originals/free", "dst": "site/free", "large": True, "curate": False, "owned": True},
-    {"key": "testimoni", "src": "originals/testimoni", "dst": "site/testimoni", "large": False, "curate": False, "owned": False},
+    {"key": "testimoni", "src": "originals/testimoni", "dst": "site/testimoni", "large": True, "curate": False, "owned": False},
 ]
 
 
