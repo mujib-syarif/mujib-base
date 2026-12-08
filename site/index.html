@@ -50,7 +50,7 @@ window.__manifest.catch(function () {});
   --solid:#f5f6f8;--on-solid:#050506;--wa:#25d366;--on-wa:#04210f;
   --shadow:0 24px 60px -26px rgba(0,0,0,.85);
   --glow:rgba(255,255,255,.075);
-  --lav:#c3b4ff;--lav-fill:rgba(150,120,255,.2);--lav-line:rgba(196,178,255,.42);--gold:#ebc872;--lav-glow:rgba(140,110,255,.16);--inner:rgba(0,0,0,.55);
+  --lav:#c3b4ff;--lav-fill:rgba(150,120,255,.2);--lav-line:rgba(196,178,255,.42);--gold:#ebc872;--lav-glow:rgba(140,110,255,.16);--inner:rgba(0,0,0,.55);--edge:rgba(255,255,255,.24);--edge-hi:rgba(255,255,255,.42);--bgfx:url(assets/bg-glass-dark.svg);
   --pane:radial-gradient(120% 90% at 0% 0%,rgba(255,255,255,.10),transparent 55%),linear-gradient(160deg,rgba(255,255,255,.05),rgba(16,13,26,.5));
   --pane2:linear-gradient(160deg,rgba(255,255,255,.17),rgba(255,255,255,.05) 60%,rgba(150,120,255,.08));
   --ind2:linear-gradient(160deg,rgba(176,150,255,.42),rgba(120,92,230,.2));
@@ -69,7 +69,7 @@ window.__manifest.catch(function () {});
   --solid:#0d0e11;--on-solid:#f5f6f8;
   --shadow:0 24px 60px -30px rgba(20,24,40,.4);
   --glow:rgba(255,255,255,.9);
-  --lav:#5b3fc4;--lav-fill:rgba(106,75,216,.12);--lav-line:rgba(106,75,216,.4);--gold:#7a5608;--lav-glow:rgba(130,104,235,.14);--inner:rgba(120,110,160,.25);
+  --lav:#5b3fc4;--lav-fill:rgba(106,75,216,.12);--lav-line:rgba(106,75,216,.4);--gold:#7a5608;--lav-glow:rgba(130,104,235,.14);--inner:rgba(120,110,160,.25);--edge:rgba(15,17,22,.12);--edge-hi:rgba(255,255,255,1);--bgfx:url(assets/bg-glass-light.svg);
   --pane:radial-gradient(120% 90% at 0% 0%,rgba(255,255,255,.9),transparent 60%),linear-gradient(160deg,rgba(255,255,255,.7),rgba(236,232,248,.55));
   --pane2:linear-gradient(160deg,rgba(255,255,255,.95),rgba(240,236,250,.7));
   --ind2:linear-gradient(160deg,rgba(130,104,235,.22),rgba(106,75,216,.12));
@@ -85,7 +85,7 @@ window.__manifest.catch(function () {});
     --solid:#0d0e11;--on-solid:#f5f6f8;
     --shadow:0 24px 60px -30px rgba(20,24,40,.4);
     --glow:rgba(255,255,255,.9);
-    --lav:#5b3fc4;--lav-fill:rgba(106,75,216,.12);--lav-line:rgba(106,75,216,.4);--gold:#7a5608;--lav-glow:rgba(130,104,235,.14);--inner:rgba(120,110,160,.25);
+    --lav:#5b3fc4;--lav-fill:rgba(106,75,216,.12);--lav-line:rgba(106,75,216,.4);--gold:#7a5608;--lav-glow:rgba(130,104,235,.14);--inner:rgba(120,110,160,.25);--edge:rgba(15,17,22,.12);--edge-hi:rgba(255,255,255,1);--bgfx:url(assets/bg-glass-light.svg);
     --pane:radial-gradient(120% 90% at 0% 0%,rgba(255,255,255,.9),transparent 60%),linear-gradient(160deg,rgba(255,255,255,.7),rgba(236,232,248,.55));
     --pane2:linear-gradient(160deg,rgba(255,255,255,.95),rgba(240,236,250,.7));
     --ind2:linear-gradient(160deg,rgba(130,104,235,.22),rgba(106,75,216,.12));
@@ -352,6 +352,12 @@ body{background:radial-gradient(900px 520px at 50% -6%,var(--glow),transparent 7
 .by a{text-decoration-color:var(--gold)}
 .card:hover,.testi-card:hover{border-color:var(--lav-line)}
 .sheet{background:linear-gradient(180deg,rgba(255,255,255,.06),transparent 32%),var(--sheet);box-shadow:inset 0 1px 0 var(--lav-line),0 -24px 60px -24px rgba(0,0,0,.7)}
+/* background glass bubbles (static, fixed, no blur) + thicker edges */
+body{isolation:isolate}
+.bgfx{position:fixed;inset:0;z-index:-1;pointer-events:none;background:var(--bgfx) center/cover no-repeat;contain:strict}
+.glass{border-color:var(--edge);box-shadow:inset 0 1.5px 0 var(--edge-hi),inset 0 0 0 1px rgba(255,255,255,.03),inset 0 -26px 38px -28px var(--inner),var(--shadow)}
+.btn:not(.btn-solid):not(.btn-wa),.icon-btn{border-color:var(--edge);box-shadow:inset 0 1.5px 0 var(--edge-hi),inset 0 -10px 16px -10px var(--inner)}
+.dock,.filter-bar{border-color:var(--edge);box-shadow:inset 0 1.5px 0 var(--edge-hi),inset 0 -12px 18px -12px var(--inner),0 18px 44px -12px rgba(0,0,0,.55)}
 </style>
 </head>
 
@@ -380,6 +386,7 @@ body{background:radial-gradient(900px 520px at 50% -6%,var(--glow),transparent 7
 
 <a class="skip" href="#catalog">Lewati ke katalog</a>
 
+<div class="bgfx" aria-hidden="true"></div>
 <main>
 <!-- TAB 1: BERANDA -->
 <div class="tab-panel" id="tab-home" role="tabpanel" aria-labelledby="t-home">
@@ -417,7 +424,7 @@ body{background:radial-gradient(900px 520px at 50% -6%,var(--glow),transparent 7
   <!-- KATALOG -->
   <section class="panel glass col-catalog" id="catalog" tabindex="-1" aria-labelledby="catalogTitle">
     <div class="head"><h2 id="catalogTitle">Katalog</h2></div>
-    <div class="notice" role="note"><svg class="ico"><use href="#i-warn"/></svg><div>Buka lewat browser HP: ketuk titik tiga di pojok kanan atas, lalu pilih browser. Atau chat manual di <b>085876832230</b></div></div>
+    <div class="notice" role="note"><div>Buka lewat browser HP: ketuk titik tiga di pojok kanan atas, lalu pilih browser. Atau chat manual di <b>085876832230</b></div></div>
     <div class="filter-bar"><div class="filters" id="filters" role="group" aria-label="Filter Town Hall"><button class="chip" type="button" aria-pressed="true" data-filter="all">SEMUA</button></div></div>
     <p class="result-count" id="resultCount" role="status" aria-live="polite"></p>
     <div class="grid" id="gallery" aria-busy="true">
@@ -452,8 +459,8 @@ body{background:radial-gradient(900px 520px at 50% -6%,var(--glow),transparent 7
         <div class="head"><h2>Cara Pesan</h2></div>
         <ol class="steps">
           <li class="step"><span class="num">1</span><h3>Chat WhatsApp</h3><p>Tanyakan jadwal dan slot yang tersedia.</p></li>
-          <li class="step"><span class="num">2</span><h3>Order &amp; bayar</h3><p>Bayar lewat QRIS sebelum proses dimulai.</p></li>
-          <li class="step"><span class="num">3</span><h3>Kirim nama &amp; referensi</h3><p>Kirim nama yang ingin dibuat dan pilih model base.</p></li>
+          <li class="step"><span class="num">2</span><h3>Kirim nama &amp; referensi</h3><p>Kirim nama yang ingin dibuat dan pilih model base.</p></li>
+          <li class="step"><span class="num">3</span><h3>Order &amp; bayar</h3><p>Bayar lewat QRIS sebelum proses dimulai.</p></li>
           <li class="step"><span class="num">4</span><h3>Base jadi</h3><p>Tanpa login akun. Link base CoC dikirim lewat WhatsApp.</p></li>
         </ol>
         <a class="btn btn-wa cta" href="https://wa.me/6285876832230" target="_blank" rel="noopener"><svg class="ico"><use href="#i-wa"/></svg>Mulai pesan</a>
