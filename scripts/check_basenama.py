@@ -106,7 +106,7 @@ def main() -> int:
                     errors.append(f"{name}-theme button contrast fails WCAG AA: {fg} on {bg} = {ratio:.2f}:1")
 
     for pattern, what in (
-        (r"\.dock a\{[^}]*min-width:44px;min-height:44px", ".dock a touch target"),
+        (r"\.dock button\{[^}]*min-width:44px;min-height:44px", ".dock tab touch target"),
         (r"\.icon-btn\{[^}]*width:44px;height:44px", ".icon-btn touch target"),
         (r"\.chip\{[^}]*min-height:44px", ".chip touch target"),
         (r"\.btn-sm\{[^}]*min-height:44px", ".btn-sm touch target"),
@@ -118,11 +118,12 @@ def main() -> int:
     if not dock:
         errors.append("bottom navigation (.dock) is missing")
     else:
-        links = re.findall(r"<a [^>]*>", dock.group(1))
-        if len(links) != 5 or not all("aria-label=" in link for link in links):
-            errors.append("bottom navigation must have exactly 5 icon links, each with an aria-label")
-        if re.sub(r"<[^>]+>", "", dock.group(1)).strip():
-            errors.append("bottom navigation must not contain visible text")
+        tabs = re.findall(r'<button [^>]*role="tab"[^>]*>', dock.group(1))
+        if len(tabs) != 3 or not all("aria-controls=" in t and "aria-selected=" in t for t in tabs):
+            errors.append("bottom navigation must have exactly 3 role=tab buttons with aria-controls/aria-selected")
+        for tid in ("tab-home", "tab-harga", "tab-tentang"):
+            if f'id="{tid}"' not in html:
+                errors.append(f"tab panel #{tid} is missing")
     if '<h1>Jasa Desain Base Nama</h1>' not in html:
         errors.append('main title must be exactly "Jasa Desain Base Nama"')
     if 'by: <a href="https://www.tiktok.com/@mujib_syarif"' not in html:

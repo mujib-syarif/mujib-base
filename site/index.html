@@ -212,13 +212,17 @@ a,button{-webkit-tap-highlight-color:transparent}
 
 /* ============ DOCK (bottom nav) ============ */
 .dock{position:fixed;z-index:800;left:0;right:0;margin-inline:auto;bottom:calc(14px + var(--safe-b));width:min(calc(100% - 28px),380px);height:var(--dock-h);padding:6px;display:flex;border:1px solid var(--stroke2);border-radius:999px;background:var(--dock);box-shadow:inset 0 1px 0 var(--hi),0 18px 44px -12px rgba(0,0,0,.65)}
-.dock a{position:relative;z-index:1;flex:1;min-width:44px;min-height:44px;display:grid;place-items:center;border-radius:999px;color:var(--muted);text-decoration:none;transition:color .25s,transform .25s var(--ease)}
-.dock a:hover{color:var(--text)}
-.dock a:active{transform:scale(.9)}
-.dock a[aria-current="location"]{color:var(--text)}
-.dock a[aria-current="location"] .ico{stroke-width:2.2}
-.dock .ico{width:24px;height:24px}
-.dock-ind{position:absolute;top:6px;bottom:6px;left:6px;width:calc((100% - 12px) / 5);border-radius:999px;background:var(--ind);box-shadow:inset 0 1px 0 var(--hi);transform:translateX(calc(var(--i,0) * 100%));transition:transform .45s cubic-bezier(.3,1.25,.5,1)}
+.dock button{position:relative;z-index:1;flex:1;min-width:44px;min-height:44px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:0 2px;border:0;border-radius:999px;background:none;font:inherit;color:var(--muted);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:color .25s,transform .25s var(--ease)}
+.dock button span{font-size:.64rem;font-weight:700;line-height:1.1;letter-spacing:.01em;white-space:nowrap}
+.dock button:hover{color:var(--text)}
+.dock button:active{transform:scale(.94)}
+.dock button[aria-selected="true"]{color:var(--text)}
+.dock button[aria-selected="true"] .ico{stroke-width:2.2}
+.dock .ico{width:22px;height:22px}
+.tab-panel[hidden]{display:none}
+.tab-panel:not([hidden]){animation:rise .45s var(--ease) both}
+.layout-price,.layout-about{max-width:760px}
+.dock-ind{position:absolute;top:6px;bottom:6px;left:6px;width:calc((100% - 12px) / 3);border-radius:999px;background:var(--ind);box-shadow:inset 0 1px 0 var(--hi);transform:translateX(calc(var(--i,0) * 100%));transition:transform .45s cubic-bezier(.3,1.25,.5,1)}
 .fab{position:fixed;z-index:790;right:max(14px,env(safe-area-inset-right));bottom:calc(14px + var(--dock-h) + 12px + var(--safe-b));width:52px;height:52px;display:grid;place-items:center;border-radius:50%;background:var(--wa);color:var(--on-wa);box-shadow:0 14px 30px -8px rgba(37,211,102,.55),0 4px 12px rgba(0,0,0,.4);transition:transform .25s var(--ease),opacity .25s,visibility .25s}
 .fab.away{opacity:0;transform:scale(.8);pointer-events:none;visibility:hidden}
 .fab:hover{transform:scale(1.08)}
@@ -282,8 +286,8 @@ dialog::backdrop{background:rgba(0,0,0,.6);-webkit-backdrop-filter:blur(8px);bac
   .sheet{border-bottom:1px solid var(--stroke2);border-radius:30px}
 }
 @media(min-width:760px){
-  .layout{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .col-catalog{grid-column:1/-1}
+  .layout-about{grid-template-columns:repeat(2,minmax(0,1fr));max-width:none}
+  .layout-about .col{display:contents}
   .grid{grid-template-columns:repeat(4,minmax(0,1fr))}
   .free-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
   .rail .card,.rail .skeleton{flex-basis:calc(25% - 8px)}
@@ -298,10 +302,8 @@ dialog::backdrop{background:rgba(0,0,0,.6);-webkit-backdrop-filter:blur(8px);bac
   .fab{bottom:calc(24px + var(--safe-b));right:24px}
 }
 @media(min-width:1180px){
-  .layout{grid-template-columns:minmax(0,1.55fr) minmax(0,.95fr) minmax(0,.95fr)}
-  .col-catalog{grid-column:auto}
-  .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .free-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .grid{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .free-grid{grid-template-columns:repeat(5,minmax(0,1fr))}
 }
 @media(max-width:380px){
   .grid,.free-grid{gap:8px}
@@ -353,7 +355,8 @@ dialog::backdrop{background:rgba(0,0,0,.6);-webkit-backdrop-filter:blur(8px);bac
 <a class="skip" href="#catalog">Lewati ke katalog</a>
 
 <main>
-<!-- HOME -->
+<!-- TAB 1: BERANDA -->
+<div class="tab-panel" id="tab-home" role="tabpanel" aria-labelledby="t-home">
 <section class="hero wrap" id="home">
   <button class="icon-btn theme-btn blur" id="themeBtn" type="button" aria-label="Ganti ke mode terang" title="Ganti ke mode terang"><svg class="ico"><use href="#i-theme-light"/></svg></button>
   <div class="stage" aria-hidden="true">
@@ -386,7 +389,7 @@ dialog::backdrop{background:rgba(0,0,0,.6);-webkit-backdrop-filter:blur(8px);bac
 
 <div class="wrap layout">
   <!-- KATALOG -->
-  <section class="panel glass col-catalog" id="catalog" aria-labelledby="catalogTitle">
+  <section class="panel glass col-catalog" id="catalog" tabindex="-1" aria-labelledby="catalogTitle">
     <div class="head"><h2 id="catalogTitle">Katalog</h2></div>
     <div class="notice" role="note"><svg class="ico"><use href="#i-warn"/></svg><div>Buka lewat browser HP: ketuk titik tiga di pojok kanan atas, lalu pilih browser. Atau chat manual di <b>085876832230</b></div></div>
     <div class="filter-bar"><div class="filters" id="filters" role="group" aria-label="Filter Town Hall"><button class="chip" type="button" aria-pressed="true" data-filter="all">SEMUA</button></div></div>
@@ -402,7 +405,12 @@ dialog::backdrop{background:rgba(0,0,0,.6);-webkit-backdrop-filter:blur(8px);bac
       <div class="free-grid" id="freeGallery"></div>
     </div>
   </section>
+</div>
+</div>
 
+<!-- TAB 2: HARGA & PEMESANAN -->
+<div class="tab-panel" id="tab-harga" role="tabpanel" aria-labelledby="t-harga" hidden>
+<div class="wrap layout layout-price">
   <div class="col">
     <!-- PRICELIST + CARA PESAN -->
     <section class="panel glass" id="price" aria-labelledby="priceTitle">
@@ -426,7 +434,12 @@ dialog::backdrop{background:rgba(0,0,0,.6);-webkit-backdrop-filter:blur(8px);bac
       </div>
     </section>
   </div>
+</div>
+</div>
 
+<!-- TAB 3: TENTANG -->
+<div class="tab-panel" id="tab-tentang" role="tabpanel" aria-labelledby="t-tentang" hidden>
+<div class="wrap layout layout-about">
   <div class="col">
     <!-- TESTIMONI -->
     <section class="panel glass" id="testi" aria-labelledby="testiTitle">
@@ -445,16 +458,15 @@ dialog::backdrop{background:rgba(0,0,0,.6);-webkit-backdrop-filter:blur(8px);bac
     </section>
   </div>
 </div>
+</div>
 </main>
 
 <!-- BOTTOM NAV -->
-<nav class="dock blur" id="dock" aria-label="Navigasi utama">
+<nav class="dock blur" id="dock" role="tablist" aria-label="Navigasi utama">
   <span class="dock-ind" aria-hidden="true"></span>
-  <a href="#home" aria-label="Home" title="Home" aria-current="location"><svg class="ico"><use href="#i-home"/></svg></a>
-  <a href="#catalog" aria-label="Katalog" title="Katalog"><svg class="ico"><use href="#i-grid"/></svg></a>
-  <a href="#price" aria-label="Pricelist" title="Pricelist"><svg class="ico"><use href="#i-tag"/></svg></a>
-  <a href="#testi" aria-label="Testimoni" title="Testimoni"><svg class="ico"><use href="#i-chat"/></svg></a>
-  <a href="#profil" aria-label="Profil" title="Profil"><svg class="ico"><use href="#i-user"/></svg></a>
+  <button type="button" role="tab" id="t-home" data-tab="home" aria-controls="tab-home" aria-selected="true" tabindex="0"><svg class="ico"><use href="#i-home"/></svg><span>Beranda</span></button>
+  <button type="button" role="tab" id="t-harga" data-tab="harga" aria-controls="tab-harga" aria-selected="false" tabindex="-1"><svg class="ico"><use href="#i-tag"/></svg><span>Harga &amp; Pesan</span></button>
+  <button type="button" role="tab" id="t-tentang" data-tab="tentang" aria-controls="tab-tentang" aria-selected="false" tabindex="-1"><svg class="ico"><use href="#i-user"/></svg><span>Tentang</span></button>
 </nav>
 
 <a class="fab" href="https://wa.me/6285876832230" target="_blank" rel="noopener" aria-label="Pesan via WhatsApp"><svg class="ico"><use href="#i-wa"/></svg></a>
@@ -920,63 +932,50 @@ function endPointer(e) {
 stage.addEventListener("pointerup", endPointer);
 stage.addEventListener("pointercancel", function () { V.down = false; vImg.classList.remove("drag"); if (V.scale === 1) applyT(0, 0, 1); });
 
-/* ---------- bottom navigation (active state + sliding indicator) ---------- */
-var DOCK_IDS = ["home", "catalog", "price", "testi", "profil"];
-var dock = $("#dock"), dockLinks = $$("#dock a");
-var navTarget = null, navY = 0, lockUntil = 0, ticking = false;
+/* ---------- tabs: Beranda / Harga & Pemesanan / Tentang (one visible at a time) ---------- */
+var TABS = ["home", "harga", "tentang"];
+var dock = $("#dock"), tabBtns = $$("#dock [role=tab]"), tabY = {}, curTab = "home";
 
-function setActive(id) {
-  var idx = DOCK_IDS.indexOf(id);
+function showTab(name, opts) {
+  var idx = TABS.indexOf(name);
   if (idx < 0) return;
-  dockLinks.forEach(function (a, k) {
-    if (k === idx) a.setAttribute("aria-current", "location"); else a.removeAttribute("aria-current");
+  opts = opts || {};
+  if (name !== curTab) {
+    tabY[curTab] = window.scrollY;
+    TABS.forEach(function (t) { document.getElementById("tab-" + t).hidden = (t !== name); });
+    curTab = name;
+    window.scrollTo({top: opts.top != null ? opts.top : (tabY[name] || 0), left: 0, behavior: "instant"});
+  }
+  tabBtns.forEach(function (b, k) {
+    var on = k === idx;
+    b.setAttribute("aria-selected", on ? "true" : "false");
+    b.tabIndex = on ? 0 : -1;
   });
   dock.style.setProperty("--i", idx);
+  if (opts.focus) tabBtns[idx].focus();
 }
-function inViewport(r) { return r.bottom > 60 && r.top < window.innerHeight - 60; }
-
-function computeActive() {
-  ticking = false;
-  if (Date.now() < lockUntil) return;
-  var vh = window.innerHeight, line = vh * .4;
-  if (navTarget && Math.abs(window.scrollY - navY) < 160) { setActive(navTarget); return; }
-  navTarget = null;
-  var layoutTop = $("#catalog").getBoundingClientRect().top;
-  if (layoutTop > line) { setActive("home"); return; }
-  var atBottom = window.scrollY + vh >= document.documentElement.scrollHeight - 6;
-  var hits = [];
-  ["catalog", "price", "testi", "profil"].forEach(function (id) {
-    var r = document.getElementById(id).getBoundingClientRect();
-    if (r.top <= line && r.bottom > line) hits.push({id: id, left: r.left});
-  });
-  if (atBottom) {
-    var pr = document.getElementById("profil").getBoundingClientRect();
-    if (inViewport(pr)) { setActive("profil"); return; }
-  }
-  if (hits.length) {
-    hits.sort(function (a, b) { return a.left - b.left || DOCK_IDS.indexOf(a.id) - DOCK_IDS.indexOf(b.id); });
-    setActive(hits[0].id);
-  }
-}
-function queueActive() { if (!ticking) { ticking = true; requestAnimationFrame(computeActive); } }
-
 dock.addEventListener("click", function (e) {
-  var a = e.target.closest("a");
-  if (!a) return;
-  var id = a.getAttribute("href").slice(1);
-  navTarget = id;
-  setActive(id);
-  lockUntil = Date.now() + 700;
-  setTimeout(function () { navY = window.scrollY; }, 760);
-  var sec = document.getElementById(id);
-  if (sec && sec.classList.contains("panel")) {
-    sec.classList.remove("pulse");
-    void sec.offsetWidth;
-    sec.classList.add("pulse");
-    setTimeout(function () { sec.classList.remove("pulse"); }, 1100);
-  }
+  var b = e.target.closest("[role=tab]");
+  if (b) showTab(b.dataset.tab);
 });
-window.addEventListener("scroll", queueActive, {passive: true});
+dock.addEventListener("keydown", function (e) {
+  var d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+  if (e.key === "Home") d = -9; else if (e.key === "End") d = 9;
+  if (!d) return;
+  e.preventDefault();
+  var k = Math.max(0, Math.min(TABS.length - 1, d === 9 ? 9 : d === -9 ? 0 : TABS.indexOf(curTab) + d));
+  showTab(TABS[k], {focus: true});
+});
+/* in-page "#section" links scroll inside the Beranda tab without touching the URL */
+document.addEventListener("click", function (e) {
+  var a = e.target.closest('a[href="#catalog"]');
+  if (!a) return;
+  e.preventDefault();
+  showTab("home");
+  var c = document.getElementById("catalog");
+  c.scrollIntoView({behavior: "smooth", block: "start"});
+  c.focus({preventScroll: true});
+});
 /* The floating WhatsApp button steps aside while an in-page order button is on screen. */
 if ("IntersectionObserver" in window) {
   var fab = $(".fab"), orderBtns = {};
@@ -986,12 +985,6 @@ if ("IntersectionObserver" in window) {
   });
   $$(".hero-actions, #how .cta").forEach(function (n, i) { n.dataset.fab = i; fabSpy.observe(n); });
 }
-window.addEventListener("resize", queueActive);
-(function () {
-  var h = location.hash.slice(1);
-  if (DOCK_IDS.indexOf(h) > 0) { navTarget = h; setTimeout(function () { navY = window.scrollY; }, 400); }
-  setActive(DOCK_IDS.indexOf(h) >= 0 ? h : "home");
-})();
 
 /* ---------- appearance: dark / light (first visit follows the device) ---------- */
 var themeButton = $("#themeBtn");
