@@ -1,14 +1,13 @@
-# Giveaway assets
+# Gambar kategori Giveaway
 
-Upload gambar kategori hadiah ke folder ini.
+Upload gambar kategori ke folder ini dengan nama berikut:
 
-Nama file yang sudah disiapkan:
-- `gold-pass.webp`
-- `gems.webp`
-- `skin-hero.webp`
-- `hadiah-lainnya.webp`
+- `skin-raja-tengkorak.webp`
+- `giant-gauntlet.webp`
+- `latar-istana-naga.webp`
+- `dekorasi.webp`
+- `skin-steampunk-machine.webp`
 
-Format yang disarankan: WebP, rasio persegi, maksimal sekitar 500 KB per gambar.
-Path gambar di katalog mengarah ke folder `site/giveaway/images/`.
+Format yang disarankan: WebP, gambar persegi, ukuran ringan (idealnya di bawah 500 KB).
 
-Jika ingin memakai nama file lain, ubah nilai `image` pada kategori terkait di `site/giveaway/catalog.json`.
+Path gambar tersebut sudah terdaftar di `../catalog.json`. Jika ingin menggunakan nama file lain, ubah properti `image` pada kategori yang sesuai di file katalog.
