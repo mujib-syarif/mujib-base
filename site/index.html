@@ -359,7 +359,7 @@ body{isolation:isolate}
 .btn:not(.btn-solid):not(.btn-wa),.icon-btn{border-color:var(--edge);box-shadow:inset 0 1.5px 0 var(--edge-hi),inset 0 -10px 16px -10px var(--inner)}
 .dock,.filter-bar{border-color:var(--edge);box-shadow:inset 0 1.5px 0 var(--edge-hi),inset 0 -12px 18px -12px var(--inner),0 18px 44px -12px rgba(0,0,0,.55)}
 
-/* ---- giveaway catalog: additive profile feature ---- */
+/* ---- giveaway catalog: standalone section above profile ---- */
 .giveaway-block{margin-top:20px}
 .giveaway-heading{margin:0 0 12px;font-size:.98rem;font-weight:700;letter-spacing:-.015em}
 .giveaway-categories{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
@@ -505,16 +505,18 @@ body{isolation:isolate}
       <div class="testi-grid" id="testiGallery"><div class="empty">Segera hadir</div></div>
     </section>
 
+    <!-- GIVEAWAY -->
+    <section class="panel glass giveaway-block" id="giveaway" aria-labelledby="giveawayTitle">
+      <div class="head"><h2 id="giveawayTitle" class="giveaway-heading">GIVEAWAY by Mujib, S.Coc.</h2></div>
+      <div class="giveaway-categories" id="giveawayCategories" aria-label="Kategori hadiah"></div>
+    </section>
+
     <!-- PROFIL -->
     <section class="panel glass" id="profil" aria-labelledby="profilTitle">
       <div class="head"><h2 id="profilTitle">Profil</h2></div>
       <div class="profile">
         <div class="avatar" aria-hidden="true"><img src="assets/duke-trophy.webp" width="260" height="196" alt="" loading="lazy" decoding="async"></div>
         <div><h3>Mujib, S.Coc.</h3><p>Jasa Desain Base Nama</p></div>
-      </div>
-      <div class="giveaway-block">
-        <h3 class="giveaway-heading">GIVEAWAY by Mujib, S.Coc.</h3>
-        <div class="giveaway-categories" id="giveawayCategories" aria-label="Kategori hadiah"></div>
       </div>
       <a class="btn profile-link" href="https://www.tiktok.com/@mujib_syarif" target="_blank" rel="noopener">TikTok @mujib_syarif<svg class="ico"><use href="#i-ext"/></svg></a>
     </section>
