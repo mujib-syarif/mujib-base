@@ -358,6 +358,30 @@ body{isolation:isolate}
 .glass{border-color:var(--edge);box-shadow:inset 0 1.5px 0 var(--edge-hi),inset 0 0 0 1px rgba(255,255,255,.03),inset 0 -26px 38px -28px var(--inner),var(--shadow)}
 .btn:not(.btn-solid):not(.btn-wa),.icon-btn{border-color:var(--edge);box-shadow:inset 0 1.5px 0 var(--edge-hi),inset 0 -10px 16px -10px var(--inner)}
 .dock,.filter-bar{border-color:var(--edge);box-shadow:inset 0 1.5px 0 var(--edge-hi),inset 0 -12px 18px -12px var(--inner),0 18px 44px -12px rgba(0,0,0,.55)}
+
+/* ---- giveaway catalog: additive profile feature ---- */
+.giveaway-block{margin-top:20px}
+.giveaway-heading{margin:0 0 12px;font-size:.98rem;font-weight:700;letter-spacing:-.015em}
+.giveaway-categories{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.giveaway-category{min-width:0;display:flex;align-items:center;gap:11px;padding:12px;border:1px solid var(--edge);border-radius:18px;background:var(--pane2);color:var(--text);text-align:left;box-shadow:inset 0 1.5px 0 var(--edge-hi),inset 0 -10px 16px -10px var(--inner);transition:transform .2s var(--ease),border-color .2s}
+.giveaway-category:active{transform:scale(.98)}
+.giveaway-category:hover{border-color:var(--lav-line)}
+.giveaway-category-mark{width:44px;height:44px;display:grid;place-items:center;flex:none;border-radius:14px;background:var(--lav-fill);color:var(--lav);border:1px solid var(--lav-line)}
+.giveaway-category-mark .ico{width:23px;height:23px}
+.giveaway-category-copy{min-width:0;display:grid;gap:2px}
+.giveaway-category-copy b{font-size:.82rem;line-height:1.2}
+.giveaway-category-copy span{color:var(--muted);font-size:.72rem}
+.giveaway-sheet{padding:20px 16px calc(22px + var(--safe-b))}
+.giveaway-sheet-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:16px}
+.giveaway-sheet-head h2{margin:0;font-size:1.25rem;line-height:1.2;letter-spacing:-.025em}
+.giveaway-sheet-head p{margin:5px 0 0;color:var(--muted);font-size:.82rem}
+.giveaway-list{display:grid;gap:9px}
+.giveaway-link{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:58px;padding:12px 14px;border:1px solid var(--stroke);border-radius:16px;background:var(--glass);color:var(--text);text-decoration:none}
+.giveaway-link b{font-size:.88rem;font-weight:650}
+.giveaway-link span{color:var(--muted);font-size:.74rem}
+.giveaway-empty{padding:24px 14px;border:1px dashed var(--stroke2);border-radius:16px;color:var(--muted);font-size:.84rem;text-align:center}
+@media(max-width:360px){.giveaway-category{padding:10px;gap:8px}.giveaway-category-mark{width:38px;height:38px}}
+
 </style>
 </head>
 
@@ -487,6 +511,10 @@ body{isolation:isolate}
         <div class="avatar" aria-hidden="true"><img src="assets/duke-trophy.webp" width="260" height="196" alt="" loading="lazy" decoding="async"></div>
         <div><h3>Mujib, S.Coc.</h3><p>Jasa Desain Base Nama</p></div>
       </div>
+      <div class="giveaway-block">
+        <h3 class="giveaway-heading">GIVEAWAY by Mujib, S.Coc.</h3>
+        <div class="giveaway-categories" id="giveawayCategories" aria-label="Kategori hadiah"></div>
+      </div>
       <a class="btn profile-link" href="https://www.tiktok.com/@mujib_syarif" target="_blank" rel="noopener">TikTok @mujib_syarif<svg class="ico"><use href="#i-ext"/></svg></a>
     </section>
   </div>
@@ -524,6 +552,22 @@ body{isolation:isolate}
         </div>
       </div>
     </div>
+  </div>
+</dialog>
+
+<!-- GIVEAWAY CATALOG -->
+<dialog id="giveawayDialog" aria-labelledby="giveawayTitle">
+  <div class="sheet-host" id="giveawayHost">
+    <section class="sheet giveaway-sheet">
+      <div class="giveaway-sheet-head">
+        <div>
+          <h2 id="giveawayTitle">GIVEAWAY by Mujib, S.Coc.</h2>
+          <p id="giveawaySubtitle">Voucher dan hadiah Clash of Clans.</p>
+        </div>
+        <button class="icon-btn" id="giveawayClose" type="button" aria-label="Tutup"><svg class="ico"><use href="#i-x"/></svg></button>
+      </div>
+      <div class="giveaway-list" id="giveawayLinks"></div>
+    </section>
   </div>
 </dialog>
 
@@ -612,7 +656,7 @@ function toast(text) {
   toastTimer = setTimeout(function () { t.classList.remove("show"); }, 2000);
 }
 function syncLock() {
-  document.documentElement.classList.toggle("locked", detail.open || viewer.open);
+  document.documentElement.classList.toggle("locked", detail.open || viewer.open || giveawayDialog.open);
 }
 
 /* ---------- cards ---------- */
@@ -786,6 +830,75 @@ function loadTestimonials() {
     });
   });
 }
+
+/* ---------- giveaway catalog ---------- */
+/* Admin: add or edit voucher entries here. Use the original Supercell/game claim URL. */
+var GIVEAWAY_CATEGORIES = [
+  {id:"gold-pass",name:"Gold Pass",note:"Gold Pass & pass giveaway",icon:"gift",links:[]},
+  {id:"gems",name:"Gems",note:"Voucher dan reward Gems",icon:"gem",links:[]},
+  {id:"skin",name:"Skin Hero",note:"Skin hero Clash of Clans",icon:"crown",links:[]},
+  {id:"other",name:"Hadiah Lainnya",note:"Scenery, dekorasi, dan lainnya",icon:"box",links:[]}
+];
+var giveawayDialog = $("#giveawayDialog");
+var giveawayCategories = $("#giveawayCategories");
+var giveawayLinks = $("#giveawayLinks");
+function giveawayIcon(type) {
+  var paths = {
+    gift:'<path d="M20 12v9H4v-9M2 7h20v5H2zM12 7v14M12 7H7.5a2.5 2.5 0 1 1 2.5-2.5C10 6 12 7 12 7zM12 7h4.5A2.5 2.5 0 1 0 14 4.5C14 6 12 7 12 7z"/>',
+    gem:'<path d="M6 3h12l4 6-10 12L2 9zM2 9h20M6 3l3 6 3 12 3-12 3-6"/>',
+    crown:'<path d="m2 7 5 4 5-7 5 7 5-4-2 13H4zM4 20h16"/>',
+    box:'<path d="m12 3 9 5-9 5-9-5zM3 8v9l9 5 9-5V8M12 13v9"/>'
+  };
+  var svg=icon(type==="gem"?"gem":type==="crown"?"award":type==="box"?"box":"gift");
+  if(paths[type]) {
+    svg.textContent="";
+    var p=document.createElementNS("http://www.w3.org/2000/svg","path");
+    p.setAttribute("d",paths[type]); svg.appendChild(p);
+  }
+  return svg;
+}
+function renderGiveawayCategories() {
+  giveawayCategories.textContent="";
+  GIVEAWAY_CATEGORIES.forEach(function(category) {
+    var b=el("button","giveaway-category");
+    b.type="button";
+    b.setAttribute("aria-label","Buka "+category.name);
+    var mark=el("span","giveaway-category-mark");
+    mark.appendChild(giveawayIcon(category.icon));
+    var copy=el("span","giveaway-category-copy");
+    copy.appendChild(el("b","",category.name));
+    copy.appendChild(el("span","",category.links.length+" link voucher"));
+    b.append(mark,copy);
+    b.addEventListener("click",function(){openGiveawayCategory(category);});
+    giveawayCategories.appendChild(b);
+  });
+}
+function openGiveawayCategory(category) {
+  $("#giveawaySubtitle").textContent=category.name;
+  giveawayLinks.textContent="";
+  var links=(category.links||[]).filter(function(item){return item&&typeof item.url==="string"&&/^https:\/\//i.test(item.url);});
+  if(!links.length) {
+    giveawayLinks.appendChild(el("div","giveaway-empty","Belum ada link voucher untuk kategori ini."));
+  } else {
+    links.forEach(function(item) {
+      var a=el("a","giveaway-link");
+      a.href=item.url;
+      a.rel="noopener";
+      var copy=el("span","");
+      copy.appendChild(el("b","",item.title||"Voucher"));
+      if(item.note) copy.appendChild(el("span","",item.note));
+      a.append(copy,icon("ext"));
+      giveawayLinks.appendChild(a);
+    });
+  }
+  if(!giveawayDialog.open) giveawayDialog.showModal();
+  syncLock();
+  giveawayDialog.querySelector(".sheet").scrollTop=0;
+}
+$("#giveawayClose").addEventListener("click",function(){giveawayDialog.close();});
+$("#giveawayHost").addEventListener("click",function(e){if(e.target===e.currentTarget)giveawayDialog.close();});
+giveawayDialog.addEventListener("close",syncLock);
+renderGiveawayCategories();
 
 /* ---------- detail dialog + deep links ---------- */
 var detail = $("#detail");
