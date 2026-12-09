@@ -368,6 +368,7 @@ body{isolation:isolate}
 .giveaway-category:hover{border-color:var(--lav-line)}
 .giveaway-category-mark{width:44px;height:44px;display:grid;place-items:center;flex:none;border-radius:14px;background:var(--lav-fill);color:var(--lav);border:1px solid var(--lav-line)}
 .giveaway-category-mark .ico{width:23px;height:23px}
+.giveaway-category-mark img{display:block;width:100%;height:100%;padding:5px;object-fit:contain;border-radius:12px}
 .giveaway-category-copy{min-width:0;display:grid;gap:2px}
 .giveaway-category-copy b{font-size:.82rem;line-height:1.2}
 .giveaway-category-copy span{color:var(--muted);font-size:.72rem}
@@ -832,13 +833,21 @@ function loadTestimonials() {
 }
 
 /* ---------- giveaway catalog ---------- */
-/* Admin: add or edit voucher entries here. Use the original Supercell/game claim URL. */
-var GIVEAWAY_CATEGORIES = [
-  {id:"gold-pass",name:"Gold Pass",note:"Gold Pass & pass giveaway",icon:"gift",links:[]},
-  {id:"gems",name:"Gems",note:"Voucher dan reward Gems",icon:"gem",links:[]},
-  {id:"skin",name:"Skin Hero",note:"Skin hero Clash of Clans",icon:"crown",links:[]},
-  {id:"other",name:"Hadiah Lainnya",note:"Scenery, dekorasi, dan lainnya",icon:"box",links:[]}
-];
+/* Data hadiah dan voucher dikelola lewat giveaway/catalog.json, bukan di file kode. */
+var GIVEAWAY_CATEGORIES = [];
+function loadGiveawayCatalog() {
+  fetch("giveaway/catalog.json", {cache:"no-cache"})
+    .then(function(r){if(!r.ok) throw new Error("catalog "+r.status);return r.json();})
+    .then(function(data){
+      GIVEAWAY_CATEGORIES = Array.isArray(data.categories) ? data.categories : [];
+      renderGiveawayCategories();
+    })
+    .catch(function(err){
+      console.warn("Katalog Giveaway gagal dimuat:",err);
+      giveawayCategories.textContent="";
+      giveawayCategories.appendChild(el("div","giveaway-empty","Katalog Giveaway belum dapat dimuat."));
+    });
+}
 var giveawayDialog = $("#giveawayDialog");
 var giveawayCategories = $("#giveawayCategories");
 var giveawayLinks = $("#giveawayLinks");
@@ -864,7 +873,14 @@ function renderGiveawayCategories() {
     b.type="button";
     b.setAttribute("aria-label","Buka "+category.name);
     var mark=el("span","giveaway-category-mark");
-    mark.appendChild(giveawayIcon(category.icon));
+    if(category.image) {
+      var image=new Image();
+      image.alt="";
+      image.loading="lazy";
+      image.src="giveaway/"+category.image;
+      image.onerror=function(){image.remove();mark.appendChild(giveawayIcon(category.icon));};
+      mark.appendChild(image);
+    } else mark.appendChild(giveawayIcon(category.icon));
     var copy=el("span","giveaway-category-copy");
     copy.appendChild(el("b","",category.name));
     copy.appendChild(el("span","",category.links.length+" link voucher"));
@@ -883,7 +899,8 @@ function openGiveawayCategory(category) {
     links.forEach(function(item) {
       var a=el("a","giveaway-link");
       a.href=item.url;
-      a.rel="noopener";
+      a.target="_blank";
+      a.rel="noopener noreferrer";
       var copy=el("span","");
       copy.appendChild(el("b","",item.title||"Voucher"));
       if(item.note) copy.appendChild(el("span","",item.note));
@@ -898,7 +915,7 @@ function openGiveawayCategory(category) {
 $("#giveawayClose").addEventListener("click",function(){giveawayDialog.close();});
 $("#giveawayHost").addEventListener("click",function(e){if(e.target===e.currentTarget)giveawayDialog.close();});
 giveawayDialog.addEventListener("close",syncLock);
-renderGiveawayCategories();
+loadGiveawayCatalog();
 
 /* ---------- detail dialog + deep links ---------- */
 var detail = $("#detail");
