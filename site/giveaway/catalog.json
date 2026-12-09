@@ -1,0 +1,37 @@
+{
+  "title": "GIVEAWAY by Mujib, S.Coc.",
+  "categories": [
+    {
+      "id": "gold-pass",
+      "name": "Gold Pass",
+      "note": "Gold Pass & pass giveaway",
+      "icon": "gift",
+      "image": "images/gold-pass.webp",
+      "links": []
+    },
+    {
+      "id": "gems",
+      "name": "Gems",
+      "note": "Voucher dan reward Gems",
+      "icon": "gem",
+      "image": "images/gems.webp",
+      "links": []
+    },
+    {
+      "id": "skin",
+      "name": "Skin Hero",
+      "note": "Skin hero Clash of Clans",
+      "icon": "crown",
+      "image": "images/skin-hero.webp",
+      "links": []
+    },
+    {
+      "id": "other",
+      "name": "Hadiah Lainnya",
+      "note": "Scenery, dekorasi, dan lainnya",
+      "icon": "box",
+      "image": "images/hadiah-lainnya.webp",
+      "links": []
+    }
+  ]
+}
