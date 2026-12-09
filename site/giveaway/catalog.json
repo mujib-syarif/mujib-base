@@ -15,7 +15,20 @@
       "note": "Equipment Giant Gauntlet",
       "icon": "box",
       "image": "images/Giant Gauntlet.webp",
-      "links": []
+      "links": [
+        {
+          "title": "Giant Gauntlet - Voucher 1",
+          "url": "https://link.clashofclans.com/?action=voucher&code=94a888f8-4f32-4455-b624-971ff71421ba"
+        },
+        {
+          "title": "Giant Gauntlet - Voucher 2",
+          "url": "https://link.clashofclans.com/?action=voucher&code=8423ba01-1501-4641-ace3-4afd873d1039"
+        },
+        {
+          "title": "Giant Gauntlet - Voucher 3",
+          "url": "https://link.clashofclans.com/?action=voucher&code=a5d988fd-8998-45e2-900c-5940a89984c4"
+        }
+      ]
     },
     {
       "id": "latar-istana-naga",
