@@ -14,7 +14,7 @@
       "name": "Equipment Giant Gauntlet",
       "note": "Equipment Giant Gauntlet",
       "icon": "box",
-      "image": "images/giant-gauntlet.webp",
+      "image": "images/Giant Gauntlet.webp",
       "links": []
     },
     {
@@ -38,7 +38,7 @@
       "name": "Skin Steampunk Machine",
       "note": "Skin Steampunk Machine",
       "icon": "crown",
-      "image": "images/skin-steampunk-machine.webp",
+      "image": "BattleMachineSteamPunk3_Shadow.png",
       "links": []
     }
   ]
