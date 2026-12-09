@@ -879,9 +879,9 @@ function renderGiveawayCategories() {
       var image=new Image();
       image.alt="";
       image.loading="lazy";
-      var imagePath=String(category.image).replace(/^\\/+/, "");
-      var imageBase=imagePath.replace(/\\.(png|jpe?g|webp|gif|avif)$/i,"");
-      var imageExt=(imagePath.match(/\\.(png|jpe?g|webp|gif|avif)$/i)||[])[0];
+      var imagePath=String(category.image).replace(/^\/+//, "");
+      var imageBase=imagePath.replace(/\.(png|jpe?g|webp|gif|avif)$/i,"");
+      var imageExt=(imagePath.match(/\.(png|jpe?g|webp|gif|avif)$/i)||[])[0];
       var imageExts=imageExt
         ? [imageExt].concat([".webp",".png",".jpg",".jpeg",".avif",".gif"].filter(function(ext){return ext.toLowerCase()!==imageExt.toLowerCase();}))
         : [".webp",".png",".jpg",".jpeg",".avif",".gif"];
