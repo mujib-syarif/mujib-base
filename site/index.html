@@ -879,8 +879,19 @@ function renderGiveawayCategories() {
       var image=new Image();
       image.alt="";
       image.loading="lazy";
-      image.src="giveaway/"+category.image;
-      image.onerror=function(){image.remove();mark.appendChild(giveawayIcon(category.icon));};
+      var imagePath=String(category.image).replace(/^\\/+/, "");
+      var imageBase=imagePath.replace(/\\.(png|jpe?g|webp|gif|avif)$/i,"");
+      var imageExt=(imagePath.match(/\\.(png|jpe?g|webp|gif|avif)$/i)||[])[0];
+      var imageExts=imageExt
+        ? [imageExt].concat([".webp",".png",".jpg",".jpeg",".avif",".gif"].filter(function(ext){return ext.toLowerCase()!==imageExt.toLowerCase();}))
+        : [".webp",".png",".jpg",".jpeg",".avif",".gif"];
+      var imageTry=0;
+      image.onerror=function(){
+        imageTry++;
+        if(imageTry<imageExts.length) image.src="giveaway/"+imageBase+imageExts[imageTry];
+        else {image.remove();mark.appendChild(giveawayIcon(category.icon));}
+      };
+      image.src="giveaway/"+(imageExt?imageBase+imageExt:imageBase+imageExts[0]);
       mark.appendChild(image);
     } else mark.appendChild(giveawayIcon(category.icon));
     var copy=el("span","giveaway-category-copy");
