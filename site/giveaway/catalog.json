@@ -2,35 +2,43 @@
   "title": "GIVEAWAY by Mujib, S.Coc.",
   "categories": [
     {
-      "id": "gold-pass",
-      "name": "Gold Pass",
-      "note": "Gold Pass & pass giveaway",
-      "icon": "gift",
-      "image": "images/gold-pass.webp",
-      "links": []
-    },
-    {
-      "id": "gems",
-      "name": "Gems",
-      "note": "Voucher dan reward Gems",
-      "icon": "gem",
-      "image": "images/gems.webp",
-      "links": []
-    },
-    {
-      "id": "skin",
-      "name": "Skin Hero",
-      "note": "Skin hero Clash of Clans",
+      "id": "skin-raja-tengkorak",
+      "name": "Skin Raja Tengkorak",
+      "note": "Skin Raja Tengkorak",
       "icon": "crown",
-      "image": "images/skin-hero.webp",
+      "image": "images/skin-raja-tengkorak.webp",
       "links": []
     },
     {
-      "id": "other",
-      "name": "Hadiah Lainnya",
-      "note": "Scenery, dekorasi, dan lainnya",
+      "id": "giant-gauntlet",
+      "name": "Equipment Giant Gauntlet",
+      "note": "Equipment Giant Gauntlet",
       "icon": "box",
-      "image": "images/hadiah-lainnya.webp",
+      "image": "images/giant-gauntlet.webp",
+      "links": []
+    },
+    {
+      "id": "latar-istana-naga",
+      "name": "Latar Istana Naga",
+      "note": "Latar Istana Naga",
+      "icon": "gift",
+      "image": "images/latar-istana-naga.webp",
+      "links": []
+    },
+    {
+      "id": "dekorasi",
+      "name": "Dekorasi",
+      "note": "Dekorasi Clash of Clans",
+      "icon": "box",
+      "image": "images/dekorasi.webp",
+      "links": []
+    },
+    {
+      "id": "skin-steampunk-machine",
+      "name": "Skin Steampunk Machine",
+      "note": "Skin Steampunk Machine",
+      "icon": "crown",
+      "image": "images/skin-steampunk-machine.webp",
       "links": []
     }
   ]
