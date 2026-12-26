@@ -259,7 +259,6 @@ dialog::backdrop{background:rgba(0,0,0,.6);-webkit-backdrop-filter:blur(8px);bac
 .detail-body{padding:18px clamp(16px,4vw,24px) calc(20px + var(--safe-b))}
 .detail-title{margin:0;font-size:clamp(1.4rem,5vw,1.8rem);line-height:1.1;font-weight:700;letter-spacing:-.035em}
 .detail-sub{margin:4px 0 0;color:var(--muted);font-size:.88rem}
-.detail-price{margin:14px 0 0;font-size:1.5rem;font-weight:700;letter-spacing:-.03em}
 .detail-actions{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px}
 .detail-actions .wide{grid-column:1/-1}
 .detail-actions .btn{padding:0 8px;font-size:.8rem}
@@ -561,7 +560,6 @@ body{isolation:isolate}
       <div class="detail-body">
         <h2 class="detail-title" id="detailTitle">Base Nama</h2>
         <p class="detail-sub" id="detailSub">Clash of Clans</p>
-        <p class="detail-price" id="detailPrice"></p>
         <div class="detail-actions">
           <a class="btn btn-wa wide" id="detailOrder" target="_blank" rel="noopener"><svg class="ico"><use href="#i-wa"/></svg>Pesan base ini</a>
           <button class="btn btn-solid" id="detailFullscreen" type="button"><svg class="ico"><use href="#i-expand"/></svg>Fullscreen</button>
@@ -635,15 +633,6 @@ function slugify(s) {
 function assetUrl(path, v) {
   var p = path.split("/").map(encodeURIComponent).join("/");
   return p + (v ? "?v=" + v : "");
-}
-/* The pricelist table in the HTML is the single source of truth for per-base prices. */
-var PRICES = $$("#priceList [data-min]").map(function (li) {
-  return {min: +li.dataset.min, max: +li.dataset.max, text: li.querySelector("strong").textContent.trim()};
-});
-function priceForTH(th) {
-  if (!th) return "";
-  for (var i = 0; i < PRICES.length; i++) if (th >= PRICES[i].min && th <= PRICES[i].max) return PRICES[i].text;
-  return "";
 }
 function label(it) { return it.th ? it.name + " — TH " + it.th : it.name; }
 function el(tag, cls, text) {
@@ -977,7 +966,6 @@ function showDetail(it) {
   img.width = it.w; img.height = it.h;
   $("#detailTitle").textContent = it.name;
   $("#detailSub").textContent = it.th ? "TH " + it.th + " • Base Nama Clash of Clans" : "Base Nama • Clash of Clans";
-  $("#detailPrice").textContent = priceForTH(it.th) || "Tanyakan harga via WhatsApp";
   $("#detailOrder").href = WA + "?text=" + encodeURIComponent("Halo Mujib, saya mau pesan base " + it.name + (it.th ? " TH " + it.th : "") + ".");
   if (!detail.open) detail.showModal();
   syncLock();
