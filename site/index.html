@@ -207,6 +207,10 @@ a,button{-webkit-tap-highlight-color:transparent}
 .step p{margin:2px 0 0;color:var(--muted);font-size:.85rem;line-height:1.4}
 .panel .cta{display:flex;width:100%;margin-top:14px}
 
+.support-panel{position:sticky;top:18px}
+.support-copy{margin:0;color:var(--text2);font-size:.9rem;line-height:1.6}
+.support-cta{display:flex;width:100%;margin-top:16px}
+
 /* ---- testimoni ---- */
 .testi-grid{columns:2 130px;column-gap:8px}
 .testi-card{display:block;width:100%;margin:0 0 8px;padding:0;overflow:hidden;break-inside:avoid;border:1px solid var(--stroke);border-radius:16px;background:var(--bg2);cursor:zoom-in;transition:transform .3s var(--ease)}
@@ -233,7 +237,8 @@ a,button{-webkit-tap-highlight-color:transparent}
 .dock .ico{width:22px;height:22px}
 .tab-panel[hidden]{display:none}
 .tab-panel:not([hidden]){animation:rise .45s var(--ease) both}
-.layout-price,.layout-about{max-width:760px}
+.layout-price{max-width:1040px}
+.layout-about{max-width:760px}
 .dock-ind{position:absolute;top:6px;bottom:6px;left:6px;width:calc((100% - 12px) / 3);border-radius:999px;background:var(--ind);box-shadow:inset 0 1px 0 var(--hi);transform:translateX(calc(var(--i,0) * 100%));transition:transform .45s cubic-bezier(.3,1.25,.5,1)}
 .fab{position:fixed;z-index:790;right:max(14px,env(safe-area-inset-right));bottom:calc(14px + var(--dock-h) + 12px + var(--safe-b));width:52px;height:52px;display:grid;place-items:center;border-radius:50%;background:var(--wa);color:var(--on-wa);box-shadow:0 14px 30px -8px rgba(37,211,102,.55),0 4px 12px rgba(0,0,0,.4);transition:transform .25s var(--ease),opacity .25s,visibility .25s}
 .fab.away{opacity:0;transform:scale(.8);pointer-events:none;visibility:hidden}
@@ -298,6 +303,7 @@ dialog::backdrop{background:rgba(0,0,0,.6);-webkit-backdrop-filter:blur(8px);bac
   .sheet{border-bottom:1px solid var(--stroke2);border-radius:30px}
 }
 @media(min-width:760px){
+  .layout-price{grid-template-columns:minmax(0,1fr) minmax(260px,.72fr)}
   .layout-about{grid-template-columns:repeat(2,minmax(0,1fr));max-width:none}
   .layout-about .col{display:contents}
   .grid{grid-template-columns:repeat(4,minmax(0,1fr))}
@@ -487,13 +493,20 @@ body{isolation:isolate}
         <ol class="steps">
           <li class="step"><span class="num">1</span><h3>Chat WhatsApp</h3><p>Tanyakan jadwal dan slot yang tersedia.</p></li>
           <li class="step"><span class="num">2</span><h3>Kirim nama &amp; referensi</h3><p>Kirim nama yang ingin dibuat dan pilih model base.</p></li>
-          <li class="step"><span class="num">3</span><h3>Order &amp; bayar</h3><p>Bayar lewat QRIS sebelum proses dimulai.</p></li>
+          <li class="step"><span class="num">3</span><h3>Order &amp; bayar</h3><p>Pembayaran menggunakan QRIS yang dikirim melalui DM atau chat WhatsApp, bukan melalui Saweria.</p></li>
           <li class="step"><span class="num">4</span><h3>Base jadi</h3><p>Tanpa login akun. Link base CoC dikirim lewat WhatsApp.</p></li>
         </ol>
         <a class="btn btn-wa cta" href="https://wa.me/6285876832230" target="_blank" rel="noopener"><svg class="ico"><use href="#i-wa"/></svg>Mulai pesan</a>
       </div>
     </section>
   </div>
+  <aside class="col" aria-label="Dukungan kreator">
+    <section class="panel glass support-panel" id="support" aria-labelledby="supportTitle">
+      <div class="head"><h2 id="supportTitle">Dukung Kreator</h2></div>
+      <p class="support-copy">Suka dengan desain dan layanan Base Nama? Kamu bisa memberikan dukungan untuk membantu karya ini terus berkembang.</p>
+      <a class="btn btn-solid support-cta" href="https://saweria.co/clashmujib" target="_blank" rel="noopener noreferrer">Dukung via Saweria<svg class="ico"><use href="#i-ext"/></svg></a>
+    </section>
+  </aside>
 </div>
 </div>
 
